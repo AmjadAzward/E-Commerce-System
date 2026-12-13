@@ -1,107 +1,62 @@
-# Urban Food – E-Commerce System
+<div align="center">
 
-**Urban Food** is a full-featured e-commerce web application for online food ordering. It utilizes standard web technologies (HTML, CSS, JavaScript, PHP), with **Oracle Database** managing the main business logic and **MongoDB** handling user-generated reviews.
+![Urban Food — Online grocery ordering](assets/banner.svg)
 
-![E-Commerce Screenshot](https://raw.githubusercontent.com/AmjadAzward/E-Commerce-System/main/Images/IMG-20250619-WA0027.jpg)
+[![Live demo on Vercel](https://img.shields.io/badge/Live_demo-Vercel-121212?style=for-the-badge&logo=vercel)](https://urban-food-amjad.vercel.app/)
+![PHP](https://img.shields.io/badge/PHP-6469A9?style=for-the-badge&logo=php&logoColor=white)
+![Oracle](https://img.shields.io/badge/Oracle-DB-C83224?style=for-the-badge)
+![MongoDB](https://img.shields.io/badge/MongoDB-16834A?style=for-the-badge&logo=mongodb&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=222222)
 
-![E-Commerce Screenshot](https://raw.githubusercontent.com/AmjadAzward/E-Commerce-System/main/Images/IMG-20250619-WA0024.jpg)
+[Try the demo](https://urban-food-amjad.vercel.app/) · [Features](#features) · [Screenshots](#screenshots) · [Local setup](#local-setup)
 
-![E-Commerce Screenshot](https://raw.githubusercontent.com/AmjadAzward/E-Commerce-System/main/Images/IMG-20250619-WA0021.jpg)
+</div>
 
----
+**Urban Food** lets customers shop for fruit, vegetables and dairy products. Staff can manage stock, suppliers, orders and deliveries from the admin panel.
 
-##  Key Features
+> [!NOTE]
+> The [Vercel demo](demo/) uses six sample products and prices. Filter by category, adjust quantities and try checkout. Refreshing clears the cart. The demo collects no payments and sends no orders.
 
-### User Panel
+## Features
 
-* User registration and login
-* Browse products by category
-* Product search and filtering
-* Add to cart and checkout
-* View order history and status
-* Submit and read product reviews (stored in MongoDB)
+The [full PHP application](E-commerce/) includes the following features.
 
-###  Admin Panel
+| Area | What you can do |
+| --- | --- |
+| Customer account | Register, sign in, edit your profile and track orders. |
+| Storefront | Browse products, add items to your cart and check out. |
+| Administration | Manage customers, products, suppliers, orders and deliveries. |
+| Feedback | Submit and read customer reviews stored in MongoDB. |
 
-* Secure admin login
-* Add, edit, or remove products
-* View and manage customer orders
-* Manage product categories and users
+## Screenshots
 
----
+![Urban Food application preview](Images/IMG-20250619-WA0027.jpg)
 
-##  Technologies Used
+<details>
+<summary>View two more screenshots</summary>
 
-* **Frontend**: HTML, CSS, JavaScript
-* **Backend**: PHP
-* **Databases**:
+![Urban Food application view 2](Images/IMG-20250619-WA0024.jpg)
 
-  * **Oracle 12c** – Core transactional data (users, products, orders)
-  * **MongoDB** – Product reviews
-* **Server Environment**: Apache (via XAMPP)
-* **Editor**: Visual Studio Code
+![Urban Food application view 3](Images/IMG-20250619-WA0021.jpg)
 
----
+</details>
 
-##  Database Setup
+## Local setup
 
-Oracle SQL scripts for table creation and sample data are located in:
+For the standalone demo, open `demo/index.html` in a browser.
 
-```
-/database/
-```
+For the full application, install Apache with PHP, Oracle Database and MongoDB. Enable the PHP extensions `oci8` and `mongodb`, then restart Apache.
 
-Use **Oracle SQL Developer** or **SQL\*Plus** to execute the scripts.
+1. Clone the repository into your Apache document root.
 
----
+   ```sh
+   git clone https://github.com/AmjadAzward/E-Commerce-System.git
+   ```
 
-##  MongoDB Integration
+2. Create the Oracle tables, functions, procedures and triggers using the [SQL reference PDFs](Project%20Files/Codes/).
+3. Configure the local Oracle connection in [db_connect.php](E-commerce/db_connect.php) and check the MongoDB connection in [save_feedback.php](E-commerce/save_feedback.php) and [fetch_feedback.php](E-commerce/fetch_feedback.php).
+4. Start both databases and Apache, then open [Urban Food locally](http://localhost/E-Commerce-System/E-commerce/).
 
-MongoDB stores product reviews dynamically. Ensure:
-
-* MongoDB server is running (locally or remotely)
-* PHP MongoDB extension is installed and enabled
-
----
-
-##  Installation Guide
-
-### 1. Install Required Software
-
-* XAMPP (Apache + PHP)
-* Oracle Database 12c or Oracle XE
-* Oracle SQL Developer
-* MongoDB Community Server
-* Visual Studio Code
-* PHP MongoDB Extension
-
-### 2. Enable PHP Extensions
-
-Edit `php.ini` and ensure the following lines are active:
-
-```ini
-extension=oci8_12c     ; Oracle support
-extension=mongodb      ; MongoDB support
-```
-
-Restart Apache after saving changes.
-
----
-
-##  Running the Application
-
-1. Clone or download the project to your web server directory (e.g., `htdocs` in XAMPP)
-2. Import Oracle scripts using SQL Developer
-3. Configure Oracle & MongoDB credentials in PHP config files
-4. Start Apache, Oracle DB, and MongoDB services
-5. Open browser and go to:
-
-**[http://localhost/urban-food/](http://localhost/urban-food/)**
-
----
-
-##  License
+## License
 
 This project is developed for academic or client purposes. Redistribution or commercial use is not permitted without prior authorization.
-
-

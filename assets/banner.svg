@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 220" width="960" height="220">
+<rect width="960" height="220" rx="24" fill="#104936"/>
+<g font-family="Arial,sans-serif">
+<text x="52" y="58" fill="#b8ed86" font-size="17" letter-spacing="5">E-COMMERCE SYSTEM</text>
+<text x="48" y="137" font-family="Georgia,serif" font-size="80" fill="#ffd267">Urban Food</text>
+<text x="54" y="182" font-size="21" fill="white">Fresh produce and dairy · Online grocery ordering</text>
+</g>
+<circle cx="800" cy="110" r="102" fill="#196149"/>
+<path fill="#ff956a" d="M800 88C677 46 730 218 800 182C875 218 920 46 800 88"/>
+<path fill="#b8ed86" d="M800 79Q800 23 865 27Q857 78 800 79"/>
+<path fill="none" stroke="#ffd267" stroke-width="8" stroke-linecap="round" d="M800 92Q796 51 769 42"/>
+</svg>
