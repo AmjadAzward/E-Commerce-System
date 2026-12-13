@@ -15,7 +15,7 @@
 **Urban Food** lets customers shop for fruit, vegetables and dairy products. Staff can manage stock, suppliers, orders and deliveries from the admin panel.
 
 > [!NOTE]
-> The [Vercel demo](demo/) uses six sample products and prices. Filter by category, adjust quantities and try checkout. Refreshing clears the cart. The demo collects no payments and sends no orders.
+> The [Vercel demo](demo/) uses six sample products and prices. Filter by category, adjust quantities and try checkout. The cart, demo profile and feedback stay in the current browser tab. The demo collects no payments and sends no orders.
 
 ## Features
 

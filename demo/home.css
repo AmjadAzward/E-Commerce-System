@@ -1,0 +1,91 @@
+body {
+  margin:0;
+  min-height:100svh;
+  display:flex;
+  flex-direction:column;
+  background:#ce1025;
+  color:white;
+  font: bold 15px Arial,sans-serif;
+  text-align:center;
+}
+header,footer,nav,.categories a,dialog {background:#222;color:white}
+header,#account {display:flex;align-items:center;gap:21px}
+header {padding:0 25px;height:51px}
+#account {margin-left:auto}
+a,button,summary {color:inherit;cursor:pointer;text-decoration:none}
+button {font:inherit;background:none;border:none;padding:0}
+.logo {
+  font-size:23px;
+  text-transform:uppercase;
+  letter-spacing:1.7px;
+  color:#fc0;
+  text-shadow:2px 2px 5px #ffcc0099;
+}
+details {position:relative}
+summary {list-style:none}
+summary::-webkit-details-marker {display:none}
+nav {position:absolute;top:28px;left:0;width:165px;text-align:left;border-radius:0 0 8px 8px;z-index:1}
+nav a {display:block;padding:12px}
+header a:hover,summary:hover,button:hover {color:#fc0}
+main {
+  flex:1;
+  position:relative;
+  isolation:isolate;
+  padding:48px 16px 60px;
+  background:linear-gradient(110deg,#ed3038 15%,#e8232e 38%,#bc081e 76%);
+}
+/* Use the fruit borders from the original homepage capture. */
+main::before,main::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  background:url(home-reference.jpg) center 59.3% / 100% 117.4% no-repeat;
+}
+main::before {
+  mask-image:linear-gradient(to right,black 13%,transparent 21%,transparent 80%,black 83%);
+  clip-path:polygon(0 0,100% 0,100% 93%,94% 93%,94% 100%,0 100%);
+}
+main::after {
+  clip-path:polygon(65% 0,100% 0,100% 93%,94% 93%,94% 100%,65% 100%,65% 88%,79% 88%,79% 10%,65% 10%);
+  mask-image:linear-gradient(to right,transparent 65%,black 69%);
+}
+@media(min-width:781px) {
+  main {
+    background:radial-gradient(ellipse 10% 15% at right bottom,#ff9900 65%,transparent 73%),
+      linear-gradient(110deg,#ed3038 15%,#e8232e 38%,#bc081e 76%);
+  }
+}
+h1 {margin:0;transform:scaleX(1.12);width:89%;margin-inline:auto;font-size:40px;line-height:48px;-webkit-text-stroke:1.3px}
+main p {font:18.4px/23px Arial,sans-serif;margin:9px auto 41px}
+h2 {font-size:21px;line-height:25px;letter-spacing:.8px;margin:0 0 20px}
+.categories {display:flex;justify-content:center;flex-wrap:wrap;gap:25px}
+.categories a {
+  width:184px;
+  padding:21px 21px 37px;
+  border-radius:10px;
+  box-shadow:0 5px 10px #0003;
+  transition:transform .2s;
+}
+.categories a:hover {transform:scale(1.05)}
+.categories img {display:block;width:100%;border-radius:8px;margin-bottom:18px}
+footer {font:14px/35px Arial,sans-serif}
+#feedback {position:fixed;right:16px;bottom:16px;width:50px;height:50px;background:#28a745;border-radius:50%;box-shadow:0 3px 8px #0003}
+dialog {border:none;border-radius:12px;padding:30px;max-width:min(340px,80vw);overflow-wrap:anywhere}
+dialog::backdrop {background:#0008}
+dialog p {font-weight:normal;line-height:1.5;white-space:pre-line}
+dialog form:first-child {text-align:right;font-size:22px}
+#action input,#action button {display:block;padding:12px;border:none;border-radius:6px;margin:12px auto}
+#action button {background:#fc0;color:#222}
+@media(max-width:780px){
+  header {padding:0 12px}
+  header,#account {gap:12px;font-size:13px}
+  .logo {font-size:16px;letter-spacing:1px}
+  main {padding-top:32px}
+  h1 {font-size:30px;line-height:1.2}
+  main p {font-size:16px;margin-bottom:28px}
+  main::before {clip-path:none;background-size:auto 125%;background-position:right 43%;mask-image:linear-gradient(to left,#0009,transparent 35%)}
+  main::after {display:none}
+  h1 {transform:none;width:auto}
+  footer {font-size:12px}
+}

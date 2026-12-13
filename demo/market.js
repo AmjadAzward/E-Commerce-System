@@ -6,7 +6,7 @@ const products = [
   ['Beetroot', 'Vegetables', 140, '500 g'],
   ['Curd', 'Dairy', 400, 'pot']
 ]
-const quantities = products.map(() => 0)
+const quantities = JSON.parse(sessionStorage.getItem('cart')) || products.map(() => 0)
 const cart = document.querySelector('dialog')
 const basket = document.querySelector('#basket')
 const items = document.querySelector('#items')
@@ -24,6 +24,7 @@ function browse(category) {
 }
 
 function updateCart() {
+  sessionStorage.setItem('cart', JSON.stringify(quantities))
   const count = quantities.reduce((a,b) => a+b, 0)
   basket.textContent = `Cart (${count})`
   let total = 0
@@ -52,4 +53,5 @@ checkout.onclick = () => {
   updateCart()
   items.innerHTML = '<p>Demo complete. No order was sent or payment taken.</p>'
 }
-browse('All')
+updateCart()
+browse(new URLSearchParams(location.search).get('category') || 'All')
