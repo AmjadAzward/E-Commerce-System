@@ -15,7 +15,7 @@
 **Urban Food** lets customers shop for fruit, vegetables and dairy products. Staff can manage stock, suppliers, orders and deliveries from the admin panel.
 
 > [!NOTE]
-> The [Vercel demo](demo/) uses six sample products and prices. Filter by category, adjust quantities and try checkout. The cart, demo profile and feedback stay in the current browser tab. The demo collects no payments and sends no orders.
+> The [Vercel demo](demo/) uses six sample products and prices. Log in with username `demo` and password `demo`, or register a fictional profile. Browse categories, add items, complete a simulated checkout and confirm receipt in My Orders. The cart, demo profile and feedback stay in the current browser tab. The demo collects no payments and sends no orders.
 
 ## Features
 
@@ -43,7 +43,14 @@ The [full PHP application](E-commerce/) includes the following features.
 
 ## Local setup
 
-For the standalone demo, open `demo/index.html` in a browser.
+The Vercel build uses the customer pages, styles and scripts from `E-commerce/`. It replaces PHP calls with tab-local sample data. Administration and shared database records require the full application.
+
+To run the Vercel version locally with Node.js and Python 3, run these commands from the repository root and open [localhost:8170](http://localhost:8170/).
+
+```sh
+node demo/build.mjs
+python3 -m http.server 8170 --bind 127.0.0.1 --directory demo/public
+```
 
 For the full application, install Apache with PHP, Oracle Database and MongoDB. Enable the PHP extensions `oci8` and `mongodb`, then restart Apache.
 

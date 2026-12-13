@@ -1,91 +1,123 @@
-body {
-  margin:0;
-  min-height:100svh;
+.page-index {
   display:flex;
   flex-direction:column;
   background:#ce1025;
-  color:white;
-  font: bold 15px Arial,sans-serif;
-  text-align:center;
 }
-header,footer,nav,.categories a,dialog {background:#222;color:white}
-header,#account {display:flex;align-items:center;gap:21px}
-header {padding:0 25px;height:51px}
-#account {margin-left:auto}
-a,button,summary {color:inherit;cursor:pointer;text-decoration:none}
-button {font:inherit;background:none;border:none;padding:0}
-.logo {
-  font-size:23px;
-  text-transform:uppercase;
-  letter-spacing:1.7px;
-  color:#fc0;
-  text-shadow:2px 2px 5px #ffcc0099;
-}
-details {position:relative}
-summary {list-style:none}
-summary::-webkit-details-marker {display:none}
-nav {position:absolute;top:28px;left:0;width:165px;text-align:left;border-radius:0 0 8px 8px;z-index:1}
-nav a {display:block;padding:12px}
-header a:hover,summary:hover,button:hover {color:#fc0}
-main {
+.page-index main {
   flex:1;
   position:relative;
   isolation:isolate;
-  padding:48px 16px 60px;
   background:linear-gradient(110deg,#ed3038 15%,#e8232e 38%,#bc081e 76%);
+  padding-bottom:75px;
+}
+.page-index header {z-index:2}
+.page-index footer {position:static}
+.page-index::before {display:none}
+.page-index .intro h1 {font-family:Arial,sans-serif;letter-spacing:1px;-webkit-text-stroke:1px}
+@media(min-width:930px) and (max-width:1400px) {
+  .page-index {zoom:.835}
 }
 /* Use the fruit borders from the original homepage capture. */
-main::before,main::after {
+:is(.page-index main,.auth-container)::before,:is(.page-index main,.auth-container)::after {
   content:"";
   position:absolute;
   inset:0;
   z-index:-1;
   background:url(home-reference.jpg) center 59.3% / 100% 117.4% no-repeat;
 }
-main::before {
+:is(.page-index main,.auth-container)::before {
   mask-image:linear-gradient(to right,black 13%,transparent 21%,transparent 80%,black 83%);
   clip-path:polygon(0 0,100% 0,100% 93%,94% 93%,94% 100%,0 100%);
 }
-main::after {
+:is(.page-index main,.auth-container)::after {
   clip-path:polygon(65% 0,100% 0,100% 93%,94% 93%,94% 100%,65% 100%,65% 88%,79% 88%,79% 10%,65% 10%);
   mask-image:linear-gradient(to right,transparent 65%,black 69%);
 }
 @media(min-width:781px) {
-  main {
+  :is(.page-index main,.auth-container) {
     background:radial-gradient(ellipse 10% 15% at right bottom,#ff9900 65%,transparent 73%),
       linear-gradient(110deg,#ed3038 15%,#e8232e 38%,#bc081e 76%);
   }
 }
-h1 {margin:0;transform:scaleX(1.12);width:89%;margin-inline:auto;font-size:40px;line-height:48px;-webkit-text-stroke:1.3px}
-main p {font:18.4px/23px Arial,sans-serif;margin:9px auto 41px}
-h2 {font-size:21px;line-height:25px;letter-spacing:.8px;margin:0 0 20px}
-.categories {display:flex;justify-content:center;flex-wrap:wrap;gap:25px}
-.categories a {
-  width:184px;
-  padding:21px 21px 37px;
-  border-radius:10px;
-  box-shadow:0 5px 10px #0003;
-  transition:transform .2s;
+
+.auth-container {
+  position:relative;
+  isolation:isolate;
+  background:#d92030;
+  min-height:100vh;
+  height:auto;
+  box-sizing:border-box;
+  padding:85px 0 60px;
 }
-.categories a:hover {transform:scale(1.05)}
-.categories img {display:block;width:100%;border-radius:8px;margin-bottom:18px}
-footer {font:14px/35px Arial,sans-serif}
-#feedback {position:fixed;right:16px;bottom:16px;width:50px;height:50px;background:#28a745;border-radius:50%;box-shadow:0 3px 8px #0003}
-dialog {border:none;border-radius:12px;padding:30px;max-width:min(340px,80vw);overflow-wrap:anywhere}
-dialog::backdrop {background:#0008}
-dialog p {font-weight:normal;line-height:1.5;white-space:pre-line}
-dialog form:first-child {text-align:right;font-size:22px}
-#action input,#action button {display:block;padding:12px;border:none;border-radius:6px;margin:12px auto}
-#action button {background:#fc0;color:#222}
-@media(max-width:780px){
-  header {padding:0 12px}
-  header,#account {gap:12px;font-size:13px}
-  .logo {font-size:16px;letter-spacing:1px}
-  main {padding-top:32px}
-  h1 {font-size:30px;line-height:1.2}
-  main p {font-size:16px;margin-bottom:28px}
-  main::before {clip-path:none;background-size:auto 125%;background-position:right 43%;mask-image:linear-gradient(to left,#0009,transparent 35%)}
-  main::after {display:none}
-  h1 {transform:none;width:auto}
-  footer {font-size:12px}
+.auth-box {height:auto;margin:0;max-width:calc(100vw - 100px)}
+.auth-box input {box-sizing:border-box;width:100%!important}
+.auth-box button {color:#222}
+.auth-box a {color:#875700}
+header,footer {z-index:5}
+.notice {font:14px Arial;color:#7c3013;text-align:center}
+.product-list {padding-bottom:90px}
+.cart {z-index:10;max-height:65vh;overflow:auto}
+@media(max-width:929px) {
+  .page-index main {padding:35px 12px 80px}
+  .page-index .intro h1 {font-size:31px;margin:30px 0 12px}
+  .page-index .intro p {font-size:17px;margin:0 auto}
+  .page-index .intro {margin-bottom:24px}
+  .category-list {align-items:center;flex-direction:row;flex-wrap:wrap}
+  .category-list .category-item {width:min(215px,70vw)}
+  :is(.page-index main,.auth-container)::before {
+    clip-path:none;background-size:auto 125%;background-position:right 43%;
+    mask-image:linear-gradient(to left,#0008,transparent 34%);
+  }
+  :is(.page-index main,.auth-container)::after {display:none}
+  header nav {flex-direction:row;flex-wrap:wrap;gap:10px;padding:0 10px}
+  header nav ul:not(.dropdown) {flex-direction:row;margin:0;gap:10px}
+  header nav ul:not(.dropdown)>li {margin:0}
+  header nav .logo,header nav .logo a {font-size:17px;margin:0}
+  header nav :is(.right-nav,.left-nav) li a {font-size:14px}
+  .category-intro {position:static;padding:15px 0;margin:0}
+  :is(.page-fruits,.page-dairy,.page-vegetables) main {padding-top:95px}
+  .cart {width:min(280px,75vw);right:10px}
+  .product-list {flex-wrap:wrap}
+  footer p {font-size:12px}
+}
+.page-login,.page-register,.page-checkout {height:auto;display:block}
+.page-profile,.page-myOrders {background:#d82030}
+.page-profile::before,.page-myOrders::before {display:none}
+.page-profile main,.order-list {padding-bottom:85px}
+.order-list h1,.order-list h2 {margin-inline:auto;text-align:center;color:white}
+.page-index .intro {margin-top:-10px}
+.page-index .intro p {margin-top:-20px}
+.page-index .intro h1 {letter-spacing:2px}
+.page-index #feedbackBtn {width:60px;height:60px}
+.page-index #feedbackSection {position:relative;background:white;z-index:3}
+.page-index .category-list img {display:block}
+.category-intro {position:static;margin:0;padding:14px 0}
+:is(.page-fruits,.page-dairy,.page-vegetables) {padding-top:65px}
+.cart {top:75px;bottom:auto;max-height:calc(100dvh - 175px)}
+@media(max-width:929px) {
+  :is(.page-fruits,.page-dairy,.page-vegetables) main {padding-top:15px}
+  .page-index .intro p {margin-top:0}
+  .page-index .intro h1 {letter-spacing:0}
+  .page-index #feedbackBtn {width:44px;height:44px;bottom:38px}
+  .page-index .category-list {flex-direction:column}
+  .page-profile main {padding-inline:12px}
+  .profile-form input {min-width:0}
+}
+.page-checkout .form-group input {min-width:0;flex:1;margin-left:12px}
+.page-checkout .form-group label {flex:0 0 95px}
+.page-checkout .auth-box {max-width:calc(100vw - 90px)}
+@media(max-height:720px) and (min-width:650px) {
+  .auth-container {padding:72px 0 52px}
+  .auth-box {padding:20px 32px}
+  .auth-box h2 {margin:0 0 8px;font-size:22px}
+  .auth-box p {margin:8px 0}
+  .auth-box input:is([type=text],[type=password],[type=email],[type=month]) {margin:5px 0;padding:8px}
+  .auth-box .form-group {margin-bottom:0}
+  .auth-box button {padding:9px}
+  .category-intro h1 {font-size:28px;margin:6px}
+  .category-intro p {margin:0}
+  .product-list {padding-top:5px}
+  .product-item {padding:12px}
+  .product-item img {height:115px;object-fit:contain}
+  .product-item :is(h3,p) {margin:9px 0}
 }

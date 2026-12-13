@@ -1,0 +1,5 @@
+{
+  "buildCommand": "node build.mjs",
+  "outputDirectory": "public",
+  "redirects": [{"source":"/shop.html","destination":"/","permanent":false}]
+}
